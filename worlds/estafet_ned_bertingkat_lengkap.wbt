@@ -1,0 +1,236 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/niryo/ned/protos/Ned.proto"
+
+WorldInfo {
+  title "Tugas 4 (Case Lengkap) - Cobot Bertingkat + Place Kiri B + Zona Gagal Kiri A"
+  basicTimeStep 32
+}
+Viewpoint {
+  orientation -0.228 0.088 0.969 2.52
+  position 1.08 -0.34 0.88
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  translation 0 0.28 0
+  floorSize 1.2 1.6
+  floorTileSize 0.2 0.2
+  wallHeight 0.08
+}
+# =============================================================================
+# PODIUM LANTAI ATAS UNTUK ROBOT B & ZONA TARUH BIRU KIRI B (H = 0.16 m)
+# =============================================================================
+DEF PODIUM_ATAS Solid {
+  translation 0.10 0.58 0.08
+  name "podium_atas"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.78 0.80 0.84
+        roughness 0.55
+        metalness 0.15
+      }
+      geometry Box {
+        size 0.64 0.34 0.16
+      }
+    }
+    Transform {
+      translation 0 -0.171 0.072
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.18 0.35 0.68
+            roughness 0.4
+            metalness 0.2
+          }
+          geometry Box {
+            size 0.64 0.003 0.016
+          }
+        }
+      ]
+    }
+  ]
+  boundingObject Box {
+    size 0.64 0.34 0.16
+  }
+}
+DEF NED_A Ned {
+  translation 0 0 0
+  rotation 0 0 1 0
+  name "Ned_A"
+  controller "Estafet_bertingkat_lengkap"
+  controllerArgs [
+    "A"
+  ]
+  supervisor TRUE
+}
+DEF NED_B Ned {
+  translation 0 0.56 0.16
+  rotation 0 0 1 3.14159265
+  name "Ned_B"
+  controller "Estafet_bertingkat_lengkap"
+  controllerArgs [
+    "B"
+  ]
+  supervisor TRUE
+}
+# ZONA 1: ZONA AMBIL BAWAH (HIJAU) — belakang Robot A
+DEF ZONA_AMBIL Transform {
+  translation 0.17 -0.20 0.0005
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.18 0.72 0.28
+        roughness 0.7
+        metalness 0
+      }
+      geometry Box {
+        size 0.22 0.24 0.001
+      }
+    }
+  ]
+}
+# ZONA 2: ZONA SERAH-TERIMA TENGAH (ORANYE)
+DEF ZONA_SERAH Transform {
+  translation 0 0.28 0.0005
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.68 0.12
+        roughness 0.6
+        metalness 0
+      }
+      geometry Box {
+        size 0.03 0.14 0.001
+      }
+    }
+  ]
+}
+# ZONA 3: ZONA TARUH ATAS (BIRU) — sebelah KIRI Robot B (+x dunia, di atas podium z = 0.16 m)
+DEF ZONA_TARUH Transform {
+  translation 0.26 0.56 0.1605
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.18 0.42 0.88
+        roughness 0.7
+        metalness 0
+      }
+      geometry Box {
+        size 0.20 0.24 0.001
+      }
+    }
+  ]
+}
+# ZONA 4: ZONA GAGAL / REJECT (MERAH MARUN) — sebelah KIRI Robot A (-x dunia, lantai bawah z = 0.00 m)
+DEF ZONA_GAGAL Transform {
+  translation -0.26 0.00 0.0005
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.78 0.16 0.22
+        roughness 0.65
+        metalness 0
+      }
+      geometry Box {
+        size 0.20 0.14 0.001
+      }
+    }
+  ]
+}
+DEF BATON1 Solid {
+  translation 0.10 -0.23 0.015
+  rotation 1 0 0 1.5707963
+  name "baton1"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.82 0.18 0.18
+        roughness 0.4
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.14
+        radius 0.015
+      }
+    }
+  ]
+  boundingObject Cylinder {
+    height 0.14
+    radius 0.015
+  }
+  physics Physics {
+    density -1
+    mass 0.01
+    damping Damping {
+      linear 0.5
+      angular 0.99
+    }
+  }
+}
+DEF BATON2 Solid {
+  translation 0.18 -0.23 0.015
+  rotation 1 0 0 1.5707963
+  name "baton2"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.90 0.74 0.12
+        roughness 0.4
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.14
+        radius 0.015
+      }
+    }
+  ]
+  boundingObject Cylinder {
+    height 0.14
+    radius 0.015
+  }
+  physics Physics {
+    density -1
+    mass 0.01
+    damping Damping {
+      linear 0.5
+      angular 0.99
+    }
+  }
+}
+DEF BATON3 Solid {
+  translation 0.24 -0.15 0.015
+  rotation 1 0 0 1.5707963
+  name "baton3"
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.62 0.22 0.85
+        roughness 0.4
+        metalness 0
+      }
+      geometry Cylinder {
+        height 0.14
+        radius 0.015
+      }
+    }
+  ]
+  boundingObject Cylinder {
+    height 0.14
+    radius 0.015
+  }
+  physics Physics {
+    density -1
+    mass 0.01
+    damping Damping {
+      linear 0.5
+      angular 0.99
+    }
+  }
+}
